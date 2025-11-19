@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CHRISTMAS SIGNALS ROOM</title>
+  <style>
+    :root{
+      --bg-1:#04071a; --bg-2:#001f3f; --neon-cyan:#00f0d6; --neon-blue:#0093ff;
+      --accent:#ff6b00; --glass: rgba(255,255,255,0.04);
+      --azul:#0b5c8a; --roxo:#5b2b9634688a; --rosa:#c2185b;
+      --card:#031228;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Arial;color:#e6f7ff;background:radial-gradient(circle at 10% 10%, var(--bg-2) 0%, var(--bg-1) 40%, #000 100%);}
+    body{display:flex;flex-direction:column;align-items:center;padding:20px;overflow-x:hidden;}
+
+    .wrap{width:100%;max-width:980px;}
+    header{text-align:center;margin-bottom:14px;}
+    header h1{margin:0;font-size:30px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glowTitle 2s infinite alternate}
+    @keyframes glowTitle{from{text-shadow:0 0 8px rgba(0,255,255,0.25)}to{text-shadow:0 0 22px rgba(0,255,255,0.8)}}
+    header p.lead{margin:8px 0 0;color:#bcdff3;opacity:.95;font-size:14px}
+
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(0,255,230,0.06);padding:18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.6),0 0 35px rgba(0,160,200,0.05);backdrop-filter:blur(6px);}
+
+    .intro{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .intro .txt{max-width:66%;text-align:left}
+    .intro h2{margin:0;color:var(--neon-cyan);font-size:16px}
+    .intro p{margin:6px 0 0;color:#d4eef7;opacity:.95;font-size:13px}
+
+    .actions{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+    .btn{border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;color:#fff;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,0.6);transition:transform .12s ease,box-shadow .12s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn-register{background:linear-gradient(90deg,#ff7a1f,#ff3b1f);box-shadow:0 6px 22px rgba(255,90,20,0.28),0 0 40px rgba(255,80,20,0.2);animation:pulse 1.5s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(255,90,20,0.6),0 0 30px rgba(255,90,20,0.4)}50%{box-shadow:0 0 30px rgba(255,110,40,1),0 0 70px rgba(255,110,40,0.8)}}
+    .btn-vip{background:linear-gradient(90deg,#00bfa5,#00e5ff);box-shadow:0 6px 18px rgba(0,200,200,0.25),0 0 30px rgba(0,200,255,0.15)}
+
+    .board{margin-top:18px;display:flex;gap:16px;flex-direction:column}
+    .status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .timer{color:var(--neon-cyan);font-weight:800;font-size:14px}
+    .note{color:#ffdcdc;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+    .online{display:flex;align-items:center;gap:8px;font-weight:700;color:#bfffe6}
+    .online .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#2ff0c9,#00bfa5);box-shadow:0 0 8px rgba(0,255,200,0.25)}
+
+    .signals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:8px}
+    .tile{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:10px;padding:12px;text-align:center;border:1px solid rgba(0,255,230,0.04);box-shadow:0 6px 20px rgba(0,0,0,0.6);min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:8px;transition:transform .18s ease,box-shadow .18s ease;position:relative;overflow:hidden}
+    .tile .time{font-weight:800;font-size:16px;color:#e6f7ff;z-index:2}
+    .pred{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;color:#fff;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,0.6)}
+    .pred.azul{background:linear-gradient(90deg,#0b5c8a,#009bd2);animation:neonAzul 2.2s infinite alternate}
+    .pred.roxo{background:linear-gradient(90deg,#5b2b8a,#8c3cb4);animation:neonRoxo 2.4s infinite alternate}
+    .pred.rosa{background:linear-gradient(90deg,#c2185b,#f04696);animation:neonRosa 2s infinite alternate}
+
+    @keyframes neonAzul{from{filter:drop-shadow(0 0 8px rgba(0,155,210,0.45))}to{filter:drop-shadow(0 0 20px rgba(0,200,255,0.85))}}
+    @keyframes neonRoxo{from{filter:drop-shadow(0 0 8px rgba(140,60,180,0.35))}to{filter:drop-shadow(0 0 20px rgba(180,90,220,0.75))}}
+    @keyframes neonRosa{from{filter:drop-shadow(0 0 8px rgba(240,70,150,0.35))}to{filter:drop-shadow(0 0 20px rgba(255,90,160,0.85))}}
+
+    .legend{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+    .legend .item{font-size:13px;padding:8px 12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .aviso{margin-top:14px;color:#ff8b8b;font-weight:700;font-size:13px;text-align:center}
+    footer{margin-top:18px;color:#9fbcd6;font-size:13px;text-align:center}
+
+    .popup{position:fixed;left:20px;bottom:20px;background:rgba(0,0,0,0.85);color:#bfffe6;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 0 20px rgba(0,255,200,0.2);z-index:9999;animation:popupAnim 6s ease forwards}
+    @keyframes popupAnim{0%{opacity:0;transform:translateY(20px)}10%,80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
+
+    /* modal */
+    .register-modal {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.98);
+      width: min(680px, 92%); max-width:680px; background: linear-gradient(180deg, rgba(6,10,20,0.98), rgba(10,16,30,0.98));
+      border: 1px solid rgba(0,255,220,0.08); padding: 18px; border-radius: 14px; z-index: 10000;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 40px rgba(0,160,200,0.06);
+      display: none; align-items:stretch; gap:12px; animation:modalIn .35s ease forwards;
+    }
+    @keyframes modalIn { from { opacity:0; transform: translate(-50%,-50%) scale(.94) } to { opacity:1; transform: translate(-50%,-50%) scale(1) } }
+    .register-modal.show { display:flex; flex-direction:column; }
+
+    .register-modal .head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .register-modal h3 { margin:0; color:var(--neon-cyan); font-size:18px; }
+    .register-modal p { margin:8px 0 0; color:#d4eef7; opacity:.95; font-size:14px; line-height:1.3; }
+    .register-actions { display:flex; gap:12px; align-items:center; margin-top:12px; justify-content:flex-end; }
+    .register-cta { background:linear-gradient(90deg,#ff7a1f,#ff3b1f); border:0; padding:12px 16px; color:#fff; font-weight:800; border-radius:10px; cursor:pointer; box-shadow:0 8px 30px rgba(255,100,40,0.12); text-decoration:none; }
+    .register-close { background:transparent; border:0; color:#cfeff0; font-weight:800; cursor:pointer; font-size:16px; }
+
+    .hist{margin-top:16px;padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+    .hist h4{margin:0 0 10px;color:#dffaff}
+    .hist .sample{padding:10px;border-radius:10px;background:rgba(0,0,0,0.35);font-weight:700}
+
+    @media(max-width:560px){
+      .intro .txt{max-width:100%}
+      .actions{justify-content:center;width:100%}
+      .tile{min-height:80px;padding:10px}
+      .register-modal{width:94%}
+    }
+
+    /* === Holiday: snow and decorations === */
+    .snow-container{pointer-events:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9998;overflow:hidden}
+    .snowflake{position:absolute;top:-10px;font-size:14px;opacity:.85;transform:translate3d(0,0,0);animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite}
+    @keyframes fall{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
+
+    .christmas-banner{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:8px}
+    .garland{width:140px;height:18px;border-radius:999px;background:linear-gradient(90deg,#007c3f,#00a86b);box-shadow:0 6px 18px rgba(0,128,64,0.25);display:inline-block}
+    .ornament{width:10px;height:10px;border-radius:50%;display:inline-block;margin:0 4px;box-shadow:0 4px 12px rgba(0,0,0,0.4)}
+
+    .holiday-cta{background:linear-gradient(90deg,#ff6b6b,#ffde59);color:#2b0f0f}
+
+    /* blink, giftFall, spin, tilt */
+    @keyframes blink{0%{opacity:1}50%{opacity:0.2}100%{opacity:1}}
+    @keyframes giftFall{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
+    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes tilt{0%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(6px) rotate(6deg)}100%{transform:translateY(0) rotate(-6deg)}}
+    .gift-rotate{animation:spin 3s linear infinite}
+    .gift-float{animation:tilt 3s ease-in-out infinite}
+
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snow"></div>
+  <div class="snow-container" id="gifts"></div>
+  <div id="lights" style="position:fixed;left:0;right:0;top:0;height:40px;z-index:9999;pointer-events:none"></div>
+  <div id="santa" aria-hidden="true" style="position:fixed;top:8%;left:-15%;z-index:10001;pointer-events:none;font-size:34px;">🎅🛷</div>
+  <div class="wrap">
+    <header>
+      <div class="christmas-banner">
+        <div class="garland"></div>
+        <div style="text-align:center">
+          <h1>🎄🎁 CHRISTMAS SIGNALS ROOM</h1>
+          <p class="lead">Automated signals 24/7 • Updates every 1 minute • Happy holidays!</p>
+        </div>
+        <div class="garland"></div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="intro">
+        <div class="txt">
+          <h2>📣 Dear player</h2>
+          <p>To get full access to the signals, create your account on the recommended platform. If you already have one, wait for the signals below.</p>
+        </div>
+
+        <div class="actions">
+          <div class="online" title="People online">
+            <span class="dot"></span>
+            <span id="onlineCount">-- people online</span>
+          </div>
+
+          <!-- registration link updated -->
+          <button class="btn btn-register" id="registerBtn">🔥 Create Account</button>
+
+          <button class="btn btn-vip" onclick="window.open('https://whatsapp.com/channel/0029VbB6n9g1t90f3Tymfk3k','_blank')">💬 VIP Group</button>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="status-row">
+          <div class="timer" id="proximo">⏳ Next signal in 60s</div>
+          <div class="note">🔔 New automatic signals every minute</div>
+        </div>
+
+        <h3 style="color:var(--neon-cyan);margin:6px 0 8px;">📊 Confirmed Entries</h3>
+        <div class="signals-grid" id="grid"></div>
+
+        <div class="legend">
+          <div class="item">💙 Blue — 1.00X to 1.99X</div>
+          <div class="item">💜 Purple — 2.00X to 9.99X</div>
+          <div class="item">🌹 Pink — 10.00X to ∞ (80% between 10–30X)</div>
+        </div>
+
+        <div class="aviso">⚠️ Demo content — displayed gains are simulated. Gamble responsibly.</div>
+
+        <!-- History of old signals and sample win -->
+        <div class="hist" id="historico">
+          <h4>📜 Signal History</h4>
+          <div class="sample" id="sampleWin">—</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 - Happy Holidays! All rights reserved to <strong>Placard</strong>.<br> System developed by <strong>GAP</strong>. <span style="margin-left:8px">🎅🤶</span>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="registerModal" class="register-modal">
+    <div class="head">
+      <div>
+        <h3>⚠️ Dear player</h3>
+        <p>If you haven't created a new account yet, create one now and start winning (demo mode).</p>
+      </div>
+      <button id="closeModalBtn" class="register-close">✕</button>
+    </div>
+
+    <div class="register-actions">
+
+      <!-- registration link updated -->
+      <a id="modalCreateBtn" class="register-cta" href="https://record.zarpartners.co.za/_bJjU4w1uv4sOMRDMpvVHzmNd7ZgqdRLk/1/" target="_blank">🔥 Create Account</a>
+
+    </div>
+  </div>
+
+  <script>
+    /***** CONFIG *****/
+    const TILES = 3;
+    const INTERVAL_SECONDS = 60;
+    const POPUP_INTERVAL_MS = 30000;
+    const REGISTER_INTERVAL_MS = 80000;
+    const REGISTER_DURATION_MS = 20000;
+    const ONLINE_MIN = 300;
+    const ONLINE_MAX = 500;
+
+    /***** ELEMENTS ******/
+    const grid = document.getElementById('grid');
+    const proximoEl = document.getElementById('proximo');
+    const onlineEl = document.getElementById('onlineCount');
+    const registerModal = document.getElementById('registerModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalCreateBtn = document.getElementById('modalCreateBtn');
+    const sampleWinEl = document.getElementById('sampleWin');
+    const registerBtn = document.getElementById('registerBtn');
+
+    /***** NAMES LIST ******/
+    const names = [
+      "António","João","Maria","José","Ana","Carlos","Carla","Miguel","Inês","Paulo","Rita",
+      "Sofia","Tiago","Sara","Bruno","Beatriz","Nelson","Fátima","Rosa","Manuel","Luís","Helena",
+      "Eduardo","Daniela","Marco","Susana","Jorge","Vera","Pedro","Margarida","Alexandre","Catarina",
+      "Vasco","Lúcia","Nuno","Luciana","Rui","Sónia","Vítor","Marisa","Hugo","Leonor","Francisco",
+      "Patrícia","Gonçalo","Raquel","Fabio","Carolina","Rafael","Marta","Sérgio","Clara","André","Diana",
+      "Ricardo","Monica","Tiago","Regina","Filipe","Noélia","Octavio","Verónica","Ruben","Adriana","Gustavo",
+      "Milena","Samuel","Lia","Célia","Artur","Bárbara","Guilherme","Tânia","Leandro","Yara","Pablo",
+      "Isabel","César","Mónica","Catarino","Emanuel","Salomé","Baltazar","Elisa","Mateus","Ivone","Orlando",
+      "Nadja","Hector","Priscila","Renato","Suzana","Duarte","Miriam","Tomás","Ester","Ronaldo","Liana",
+      "Vera","Sandro","Olga","Emanuel","Bianca","Dário","Kátia","Nelson","Anabela","Joséfa","Bráulio",
+      "Amélia","César","Júlia","Martim","Adélia","Gilberto","Rayana","Tomas","Rui","Fábio","Helga","Leila",
+      "Germano","Mafalda","Orlando","Eliana","Bruno","Cíntia","Alberto","Gisela","Baltazar","Yolanda","Fábio",
+      "Rui","Mariana","Sérgio","Lorena","Edgar","Adriana","Vladimiro","Nádia","Alexandra","Dénis","Lourenço",
+      "Graça"," Nuno","Vânia","Elias","Sofia","Mauro","Silvia","Arnaldo","Eulália","Caio","Yara","Bernardo",
+      "Lígia","Célio","Rute","Hélder","Paula","Vitória","Ivana","Samuel","Lívia","Joaquim","Silvestre","Nuno",
+      "Ester","Cláudio","Marisa","Eduarda","Mauro","Filomena","Ernesto","Leonor","Carmo","Jordi","Marina",
+      "Osvaldo","Lucía","Naldo","Rute","Vítor","Marta","Alícia","Gregório","Sílvia","Afonso","Maya","Dália",
+      "Humberto","Egle","Eunice","Alda","Filipe","Brígida","Lino","Noemi","Valter","Eliana","Ronaldo","Patrícia"
+    ];
+
+    function ensure200(arr){
+      const out = [];
+      const base = arr.slice();
+      while(out.length < 200){
+        const s = base.slice().sort(()=>Math.random()-0.5);
+        for(const n of s){ if(out.length<200) out.push(n); else break; }
+      }
+      return out;
+    }
+    const names200 = ensure200(names);
+
+    const rand = (min,max) => Math.random()*(max-min)+min;
+    const randFixed = (min,max,dec=2)=> (rand(min,max)).toFixed(dec);
+    const choose = arr=>arr[Math.floor(Math.random()*arr.length)];
+    const shuffle = arr=>arr.slice().sort(()=>Math.random()-0.5);
+
+    function generateByType(type){
+      if(type === 'Blue') return { type, emoji:'💙', cls:'azul', value:Number(randFixed(1,1.99)) };
+      if(type === 'Purple') return { type, emoji:'💜', cls:'roxo', value:Number(randFixed(2,9.99)) };
+      let value = Math.random() < .8 ? Number(randFixed(10,30)) : Number(randFixed(30,9999));
+      return { type:'Pink', emoji:'🌹', cls:'rosa', value };
+    }
+
+    function fillGrid(){
+      grid.innerHTML = '';
+      const now = new Date();
+      const types = shuffle(['Blue','Purple','Pink']).slice(0,3);
+      types.forEach((type,i)=>{
+        const dt = new Date(now.getTime()+ i*60000);
+        const prev = generateByType(type);
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.innerHTML = `
+          <div class="time">${dt.toLocaleTimeString('en-GB',{hour12:false})}</div>
+          <div class="pred ${prev.cls}">
+            <span>${prev.emoji} ${prev.type}</span>
+            <span style="opacity:.95;margin-left:8px;font-weight:800">• ${prev.value}X</span>
+          </div>`;
+        grid.appendChild(tile);
+      });
+    }
+
+    function startCounter(){
+      setInterval(()=>{
+        const s = new Date().getSeconds();
+        const remaining = 60 - s;
+        proximoEl.textContent = `⏳ Next signal in ${remaining}s`;
+      },1000);
+    }
+
+    let currentOnline = Math.floor(rand(ONLINE_MIN,ONLINE_MAX));
+    function updateOnline(){
+      const delta = Math.floor(rand(-12,12));
+      currentOnline = Math.max(ONLINE_MIN,Math.min(ONLINE_MAX,currentOnline+delta));
+      onlineEl.textContent = `${currentOnline} people online`;
+      setTimeout(updateOnline,rand(3000,8000));
+    }
+
+    function showSimulatedPopup(){
+      const name = choose(names200);
+      const type = choose(['Pink','Purple','Blue']);
+      const prev = generateByType(type);
+      const stake = Math.floor(rand(50,2000)); // stake in ZAR
+      const winning = stake * prev.value;
+
+      const popup = document.createElement('div');
+      popup.className = 'popup';
+      popup.textContent = `🎯 ${name} won R${winning.toFixed(2)} (${prev.value.toFixed(2)}X) — bet R${stake}`;
+      document.body.appendChild(popup);
+      setTimeout(()=>popup.remove(),6000);
+
+      sampleWinEl.textContent = `${name} → +R${winning.toFixed(2)} (${prev.value.toFixed(2)}X) — bet R${stake}`;
+    }
+
+    function showRegisterModal(){
+      registerModal.classList.add('show');
+      setTimeout(()=> registerModal.classList.remove('show'), REGISTER_DURATION_MS);
+    }
+
+    closeModalBtn.onclick = ()=>registerModal.classList.remove('show');
+
+    // show modal periodically
+    setTimeout(showRegisterModal,5000);
+    setInterval(showRegisterModal,REGISTER_INTERVAL_MS);
+
+    fillGrid();
+    startCounter();
+    updateOnline();
+    setInterval(fillGrid,60000);
+    setInterval(showSimulatedPopup,30000);
+    setTimeout(showSimulatedPopup,6000);
+
+    /* CREATE SNOW */
+    function createSnow(){
+      const snow = document.getElementById('snow');
+      for(let i=0;i<40;i++){
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.style.left = Math.random()*100 + 'vw';
+        flake.style.animationDuration = (4 + Math.random()*6) + 's';
+        flake.style.fontSize = (8 + Math.random()*10) + 'px';
+        flake.textContent = '❄';
+        snow.appendChild(flake);
+      }
+    }
+
+    /* CREATE FALLING GIFTS */
+    function createGifts(){
+      const gifts = document.getElementById('gifts');
+      gifts.innerHTML = '';
+      for(let i=0;i<15;i++){
+        const box = document.createElement('div');
+        box.className = 'snowflake gift';
+        resetGift(box);
+        box.addEventListener('animationiteration', ()=> resetGift(box));
+        gifts.appendChild(box);
+      }
+    }
+
+    function resetGift(el){
+      el.style.left = Math.random()*100 + 'vw';
+      const dur = (5 + Math.random()*8);
+      el.style.animationDuration = dur + 's';
+      el.style.fontSize = (14 + Math.random()*20) + 'px';
+      el.textContent = '🎁';
+      el.style.animationName = 'giftFall';
+      el.style.animationTimingFunction = 'linear';
+      el.style.animationIterationCount = 'infinite';
+      el.style.opacity = 0.95;
+      el.style.animationDelay = (Math.random()*3) + 's';
+    }
+
+    createSnow();
+    createGifts();
+
+    /* Holiday registration message every 40s */
+    function showHolidayMessage(){
+      const msg = document.createElement('div');
+      msg.className = 'popup';
+      msg.style.left = '50%';
+      msg.style.transform = 'translateX(-50%)';
+      msg.textContent = '🎄 Create an account and let’s win this holiday!';
+      document.body.appendChild(msg);
+      setTimeout(()=>msg.remove(),6000);
+    }
+    setTimeout(showHolidayMessage,10000);
+    setInterval(showHolidayMessage,40000);
+
+    /* Lights */
+    function createLights(){
+      const lights = document.getElementById('lights');
+      lights.innerHTML = '';
+      const colors = ['#ff1f5b','#ffde59','#1aff9c','#00bfff','#ff7a1f'];
+
+      for(let i=0;i<26;i++){
+        const isGift = Math.random() < 0.33; // 1/3 are glowing boxes
+        const el = document.createElement('div');
+        el.style.position = 'absolute';
+        el.style.left = (i*(100/26)) + '%';
+        el.style.top = '6px';
+        el.style.fontSize = isGift ? '20px' : '14px';
+        el.style.textShadow = '0 0 12px rgba(255,255,255,0.9)';
+        el.style.animation = 'blink ' + (1 + Math.random()*2) + 's infinite';
+
+        if(isGift){
+          el.textContent = '🎁';
+        } else {
+          el.className = 'ornament';
+          el.style.background = colors[i%colors.length];
+          el.style.width = '12px';
+          el.style.height = '12px';
+          el.style.borderRadius = '50%';
+          el.style.boxShadow = '0 0 12px rgba(255,255,255,0.6)';
+        }
+
+        lights.appendChild(el);
+      }
+    }
+
+    /* spinning gifts */
+    function transformGifts(){
+      const gifts = document.getElementById('gifts');
+      Array.from(gifts.children).forEach((el,idx)=>{
+        el.classList.add('gift-rotate');
+        if(idx%2===0) el.classList.add('gift-float');
+      });
+    }
+
+    /* Santa animation */
+    function animateSanta(){
+      const santa = document.getElementById('santa');
+      let start = null;
+      const duration = 12000; // 12s across
+      function step(ts){
+        if(!start) start = ts;
+        const progress = (ts - start) / duration;
+        const pos = progress * 130 - 15; // -15% to 115%
+        santa.style.left = pos + '%';
+        if(progress < 1) requestAnimationFrame(step);
+        else {
+          setTimeout(()=>{ start = null; requestAnimationFrame(step); }, 4000);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    createLights();
+    transformGifts();
+    animateSanta();
+
+    /* registration button opens the new link */
+    registerBtn.addEventListener('click', ()=>{
+      window.location.href = 'https://record.zarpartners.co.za/_bJjU4w1uv4sOMRDMpvVHzmNd7ZgqdRLk/1/';
+    });
+
+    /* modal create button already has updated href in HTML; keep target _blank */
+  </script>
+</body>
+</html>
